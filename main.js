@@ -1,10 +1,14 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 
-$('#mb').onclick = e => {
-  const on = $('nav').classList.toggle('on');
-  e.currentTarget.setAttribute('aria-expanded', on);
+const menu = on => {
+  $('nav').classList.toggle('on', on);
+  $('#mb').setAttribute('aria-expanded', on);
 };
-$$('nav a').forEach(a => a.addEventListener('click', () => $('nav').classList.remove('on')));
+$('#mb').onclick = () => menu(!$('nav').classList.contains('on'));
+$$('nav a').forEach(a => a.addEventListener('click', () => menu(false)));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('nav').classList.contains('on')) { menu(false); $('#mb').focus(); }
+});
 
 // 첫 화면 네 가지 안내
 $$('.tabs button').forEach((b, i) => b.onclick = () => {
@@ -42,7 +46,9 @@ const pop = $('#pop');
 if (pop) {
   const day = new Date().toDateString();
   let hide = false;
-  try { hide = localStorage.getItem('pop') === day; } catch {}
+  try { hide = localStorage.getItem('pop') === day || !!sessionStorage.getItem('pop'); } catch {}
   if (!hide && !location.hash) pop.showModal();
+  // 한 번 닫으면 이번 방문 동안은 다시 띄우지 않는다
+  pop.onclose = () => { try { sessionStorage.setItem('pop', 1); } catch {} };
   $('#nomore').onclick = () => { try { localStorage.setItem('pop', day); } catch {} };
 }
