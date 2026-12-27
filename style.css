@@ -48,7 +48,7 @@ header .tel{background:var(--o);color:#fff;text-decoration:none;font-weight:800;
 .call{background:var(--k);color:#fff}
 .call .w{display:flex;flex-wrap:wrap;align-items:center;gap:12px 34px;padding-block:22px}
 .call b{font-size:27px;font-weight:850;letter-spacing:-.02em}.call a{text-decoration:none}
-.pill{background:var(--o);color:#fff;border-radius:99px;padding:3px 12px;font-size:14px;font-weight:750;white-space:nowrap;vertical-align:middle}
+.pill{display:inline-block;background:linear-gradient(145deg,#2b313a,#191c21);color:#FF9466;border-radius:99px;padding:6px 16px;font-size:14px;font-weight:750;white-space:nowrap;vertical-align:middle;box-shadow:5px 5px 11px #0d0f12,-4px -4px 10px #353d48,inset 1px 1px 1px #4a535f,inset -1px -1px 2px #0f1114}
 .call p{color:#D1D5DB;flex:1 1 300px}
 
 .pics{align-self:end}.pic{display:none}.pic.on{display:block}.pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:50%;margin-bottom:clamp(28px,4vw,52px)}
