@@ -26,11 +26,17 @@ ul,ol{list-style:none}
 .top{background:var(--k);color:#D1D5DB;font-size:14px}.top .w{display:flex;justify-content:flex-end;gap:20px}.top a{text-decoration:none;padding:7px 0}
 header{position:sticky;top:0;z-index:20;background:var(--p);border-bottom:1px solid var(--l)}
 header .w{display:flex;align-items:center;gap:26px;min-height:72px}
-header .logo img{height:48px;width:auto}
+/* 로고 그림에서 왼쪽 상징(폭 26%)만 따로 그려 돌리고, 글자는 고정한다 */
+header .logo{--h:46px;position:relative}header .logo img{height:var(--h);width:auto;clip-path:inset(0 0 0 26%)}
+header .logo::before{content:"";position:absolute;left:14px;top:5px;width:calc(var(--h)*.975);height:var(--h);background:url(img/logo.png) 0 0/auto 100% no-repeat;animation:spin 6s ease-in-out infinite}
+@keyframes spin{0%{transform:perspective(300px) rotateY(0)}45%,to{transform:perspective(300px) rotateY(360deg)}}
+header .logo:hover::before{animation-play-state:paused}
+header .logo{background:linear-gradient(145deg,#fff,#f0eae4);box-shadow:3px 3px 6px #cfc4ba,-2px -2px 5px #fff,inset 1px 1px 1px #fff,inset -1px -1px 2px #e0d7cf}
+header .logo{padding:5px 14px;border-radius:16px}
 nav{display:flex;gap:22px;margin-left:auto}
 nav a{text-decoration:none;font-weight:700;font-size:16px;padding:12px 0;white-space:nowrap;border-bottom:3px solid transparent}
 nav a:hover,nav a[aria-current]{border-color:var(--o)}
-header .tel{background:var(--o);color:#fff;text-decoration:none;font-weight:800;padding:11px 16px;white-space:nowrap}
+header .tel{background:linear-gradient(145deg,#E2521A,#B93C0E);color:#fff;box-shadow:3px 3px 7px #c9a593,-2px -2px 5px #fff,inset 1px 1px 2px #ff9468,inset -2px -2px 3px #8f2c08;border-radius:99px;text-decoration:none;font-weight:800;padding:11px 20px;white-space:nowrap}
 #mb{display:none}
 
 /* 첫 화면 */
@@ -140,9 +146,9 @@ dialog form{display:flex;border-top:1px solid var(--l)}dialog form button{flex:1
  .three{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:520px){
- body{font-size:16px}header .logo img{height:40px}header .tel{display:none}
+ body{font-size:16px}header .logo{--h:40px}header .tel{display:none}
  .tabs .w{grid-template-columns:repeat(2,minmax(0,1fr))}.mats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .schools ul{grid-template-columns:minmax(0,1fr)}.schools li:last-child:nth-child(odd){grid-column:auto}
  .news li{gap:10px}.err li{grid-template-columns:2.6em minmax(0,1fr) 6.6em;font-size:15px}th,td{padding:9px 7px;font-size:15px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}header .logo::before{animation:none}}
