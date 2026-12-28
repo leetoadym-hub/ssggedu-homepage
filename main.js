@@ -14,8 +14,17 @@ document.addEventListener('keydown', e => {
 $$('.tabs button').forEach((b, i) => b.onclick = () => {
   $$('.tabs button').forEach((x, j) => x.setAttribute('aria-pressed', i === j));
   $$('.slide').forEach((x, j) => x.classList.toggle('on', i === j));
-  $$('.pic').forEach((x, j) => x.classList.toggle('on', i === j));
 });
+
+// 첫 화면 배경 영상: 소리 없이 자동 반복한다. 움직임 줄이기를 켠 기기에서는 멈춘 채로 둔다
+const bg = $('#bg');
+if (bg) {
+  const label = () => { $('#bgb').textContent = bg.paused ? '배경 영상 재생' : '배경 영상 멈추기'; };
+  bg.onplay = bg.onpause = label;
+  $('#bgb').onclick = () => bg.paused ? bg.play() : bg.pause();
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { bg.autoplay = false; bg.pause(); }
+  label();
+}
 
 // 홍보영상: 누르면 재생한다. 미리 받지 않는 영상은 기본 조작 막대만으로는 화면을 눌러도 재생되지 않아 단추를 얹었다
 const film = $('#film');
