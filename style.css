@@ -125,6 +125,9 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 #ev{margin-top:14px;font-size:15px;color:var(--g)}#ev li{padding:3px 0}
 .news{border-top:3px solid var(--k)}.news li{display:flex;gap:18px;padding:13px 4px;border-bottom:1px solid var(--l)}.news time{color:var(--o);font-weight:800;flex:none;width:3.6em;font-variant-numeric:tabular-nums}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:36px}.two>*>h3{margin-bottom:12px}
+.blog{margin-top:56px}.blog .three{margin-top:16px}.blog h4{margin:0;font-size:17px;font-weight:800;color:var(--o);border-top:3px solid var(--k);padding:14px 0 4px}
+.blog .three li{border-top:0;border-bottom:1px solid var(--l);padding:0}.blog li a{display:flex;gap:14px;padding:14px 0;text-decoration:none}.blog li a:hover b{color:var(--o)}
+.blog img{flex:none;width:92px;height:92px;object-fit:cover;background:var(--l)}.blog b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-weight:700;font-size:16px;line-height:1.45}.blog time{display:block;margin-top:4px;color:var(--g);font-size:14px;font-variant-numeric:tabular-nums}
 
 /* 오시는 길 */
 .visit .big{display:block;font-size:clamp(38px,6.4vw,76px);font-weight:880;letter-spacing:-.04em;line-height:1.1;text-decoration:none;margin-top:10px}

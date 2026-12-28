@@ -48,6 +48,22 @@ if (cal) {
   draw();
 }
 
+// 블로그 새 글: blog.json은 GitHub 작업(.github/workflows/blog.yml)이 3시간마다 고친다
+const blog = $('#blog');
+if (blog) {
+  const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+  const post = p => {
+    const a = el('a', { href: `https://blog.naver.com/toad9328/${p.no}`, target: '_blank', rel: 'noopener' });
+    // 네이버 사진은 다른 사이트에서 부르면 막힐 수 있어 출처를 보내지 않는다
+    if (p.img) a.append(el('img', { referrerPolicy: 'no-referrer', loading: 'lazy', alt: '', width: 92, height: 92, src: p.img }));
+    a.append(el('span', {}, el('b', { textContent: p.title }), el('time', { dateTime: p.date, textContent: p.date.replaceAll('-', '. ') })));
+    return el('li', {}, a);
+  };
+  fetch('blog.json').then(r => r.json()).then(groups => groups.filter(g => g.posts.length).forEach(g =>
+    blog.append(el('div', {}, el('h4', { textContent: g.name }), el('ul', {}, ...g.posts.map(post))))
+  )).catch(() => {});
+}
+
 // 레벨테스트 안내 창
 const pop = $('#pop');
 if (pop) {
