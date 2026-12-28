@@ -17,6 +17,23 @@ $$('.tabs button').forEach((b, i) => b.onclick = () => {
   $$('.pic').forEach((x, j) => x.classList.toggle('on', i === j));
 });
 
+// 홍보영상: 화면에 보이면 소리 없이 자동 반복 재생(소리 켠 자동재생은 브라우저가 막는다), 벗어나면 멈춘다.
+// 보이기 전에는 영상 파일을 받지 않는다. 방문자가 직접 멈췄거나 '동작 줄이기'를 켠 기기에서는 저절로 재생하지 않는다.
+const film = $('#film');
+if (film) {
+  let auto = !matchMedia('(prefers-reduced-motion:reduce)').matches;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { if (auto) film.play().catch(() => {}); }
+    else if (!film.paused) { auto = true; film.pause(); }
+    else if (film.currentTime) auto = false;
+  }, { threshold: .35 }).observe(film);
+  $('#snd').onclick = () => {
+    film.muted = !film.muted;
+    if (!film.muted) { film.volume = 1; film.currentTime = 0; film.play(); }
+  };
+  film.onvolumechange = () => { $('#snd').textContent = film.muted ? '소리 켜고 처음부터 보기' : '소리 끄기'; };
+}
+
 // 학사 일정: 시험 일정은 달력 칸의 data-ev(JSON)에 있다
 const cal = $('#cal');
 if (cal) {

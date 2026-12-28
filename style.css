@@ -55,6 +55,10 @@ header .tel{background:linear-gradient(145deg,#CA4210,#A5340B);color:#fff;box-sh
 .tabs button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;color:#fff;font-weight:700;padding:17px 6px;min-height:56px}
 .tabs button[aria-pressed=true]{background:var(--k)}
 .tabs button:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+/* 홍보영상 */
+.film{background:#0F1114;color:#fff;padding-block:clamp(40px,5vw,72px);text-align:center}
+.film video{display:block;width:100%;max-width:1080px;height:auto;aspect-ratio:16/9;background:#000;margin:clamp(20px,2.6vw,34px) auto}
+.film :focus-visible{outline-color:#fff}
 .call{background:var(--k);color:#fff}
 .call .w{display:flex;flex-wrap:wrap;align-items:center;gap:12px 34px;padding-block:22px}
 .call b{font-size:27px;font-weight:850;letter-spacing:-.02em}.call a{text-decoration:none}
