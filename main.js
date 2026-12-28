@@ -52,3 +52,10 @@ if (pop) {
   pop.onclose = () => { try { sessionStorage.setItem('pop', 1); } catch {} };
   $('#nomore').onclick = () => { try { localStorage.setItem('pop', day); } catch {} };
 }
+
+// 방문자 집계(GoatCounter). main.js를 쓰지 않는 leveltest-apply.html에는 태그로 따로 있다
+const gc = document.createElement('script');
+gc.dataset.goatcounter = 'https://ssggedu.goatcounter.com/count';
+gc.async = true;
+gc.src = 'https://gc.zgo.at/count.js';
+document.body.append(gc);
