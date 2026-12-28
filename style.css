@@ -57,7 +57,10 @@ header .tel{background:linear-gradient(145deg,#CA4210,#A5340B);color:#fff;box-sh
 .tabs button:focus-visible{outline:3px solid #fff;outline-offset:-5px}
 /* 홍보영상 */
 .film{background:#0F1114;color:#fff;padding-block:clamp(40px,5vw,72px);text-align:center}
-.film video{display:block;width:100%;max-width:1080px;height:auto;aspect-ratio:16/9;background:#000;margin:clamp(20px,2.6vw,34px) auto}
+.fv{position:relative;max-width:1080px;margin:clamp(20px,2.6vw,34px) auto}.fv video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+#play{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer}
+#play::before{content:"";position:absolute;inset:0;margin:auto;width:clamp(60px,8vw,92px);aspect-ratio:1;border-radius:50%;background:var(--o);box-shadow:0 4px 18px #0009}#play:hover::before{background:var(--od)}
+#play::after{content:"";position:absolute;inset:0;margin:auto;width:clamp(20px,2.7vw,30px);aspect-ratio:5/6;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%);translate:12% 0}
 .film :focus-visible{outline-color:#fff}
 .call{background:var(--k);color:#fff}
 .call .w{display:flex;flex-wrap:wrap;align-items:center;gap:12px 34px;padding-block:22px}
@@ -161,5 +164,6 @@ dialog form{display:flex;border-top:1px solid var(--l)}dialog form button{flex:1
  .tabs .w{grid-template-columns:repeat(2,minmax(0,1fr))}.mats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .schools ul{grid-template-columns:minmax(0,1fr)}.schools li:last-child:nth-child(odd){grid-column:auto}
  .news li{gap:10px}.err li{grid-template-columns:2.6em minmax(0,1fr) 6.6em;font-size:15px}th,td{padding:9px 7px;font-size:15px}
+ dialog{width:min(290px,100% - 48px)}dialog>img{height:120px}dialog .in{padding:18px 18px 16px;border-top-width:6px}dialog h2{font-size:22px!important}dialog p{margin:6px 0 14px;font-size:15px}dialog form button{min-height:44px;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}header .logo::before{animation:none}}
