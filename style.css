@@ -87,6 +87,8 @@ dialog>img{width:100%;height:190px;object-fit:cover;object-position:50% 22%}
 /* 소개 · 자료 */
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:38px}
 .three li{border-top:3px solid var(--o);padding-top:18px}.three p{color:var(--g);margin-top:8px}
+.rep a{display:block;margin-top:18px;background:#fff;border:1px solid var(--l);padding:10px}.rep a:hover{border-color:var(--o)}.rep img{width:100%;height:auto}
+.split.rep{margin-top:48px;align-items:center}
 .mats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;margin-top:40px}
 .mats .sh{background:linear-gradient(#fff,#fff) 0 0/9% 100% no-repeat,linear-gradient(#fff,#fff) 50% 0/6% 100% no-repeat,linear-gradient(#fff,#fff) 100% 0/9% 100% no-repeat,linear-gradient(#fff,#fff) 0 100%/100% 9% no-repeat,repeating-linear-gradient(#fff 0 6px,#d9dce1 6px 8px);aspect-ratio:210/297;overflow:hidden;box-shadow:0 10px 24px #0006}
 .mats img{width:100%;height:auto}
