@@ -2,7 +2,7 @@ name: 블로그 새 글 목록
 
 on:
   schedule:
-    - cron: "17 */3 * * *"
+    - cron: "17 */2 * * *"
   workflow_dispatch:
   push:
     paths: [.github/blog.py, .github/workflows/blog.yml]

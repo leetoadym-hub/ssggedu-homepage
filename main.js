@@ -57,7 +57,7 @@ if (cal) {
   draw();
 }
 
-// 블로그 새 글: blog.json은 GitHub 작업(.github/workflows/blog.yml)이 3시간마다 고친다
+// 블로그 새 글: blog.json은 GitHub 작업(.github/workflows/blog.yml)이 2시간마다 고친다
 const blog = $('#blog');
 if (blog) {
   const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
