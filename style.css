@@ -129,6 +129,8 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .blog{margin-top:56px}.blog .three{margin-top:16px}.blog h4{margin:0;font-size:17px;font-weight:800;color:var(--o);border-top:3px solid var(--k);padding:14px 0 4px}
 .blog .three li{border-top:0;border-bottom:1px solid var(--l);padding:0}.blog li a{display:flex;gap:14px;padding:14px 0;text-decoration:none}.blog li a:hover b{color:var(--o)}
 .blog img{flex:none;width:92px;height:92px;object-fit:cover;background:var(--l)}.blog b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-weight:700;font-size:16px;line-height:1.45}.blog time{display:block;margin-top:4px;color:var(--g);font-size:14px;font-variant-numeric:tabular-nums}
+/* 인스타그램 상자: 머리 약 160px + 정사각형 그림 3칸×2줄(폭의 2/3) */
+.ig{--w:min(640px,100vw - 40px);display:block;width:var(--w);max-width:100%;height:calc(var(--w)*2/3 + 160px);margin-top:16px;border:1px solid var(--l);background:#fff}
 
 /* 오시는 길 */
 .visit .big{display:block;font-size:clamp(38px,6.4vw,76px);font-weight:880;letter-spacing:-.04em;line-height:1.1;text-decoration:none;margin-top:10px}
