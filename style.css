@@ -163,9 +163,10 @@ dialog form{display:flex;border-top:1px solid var(--l)}dialog form button{flex:1
  .menu{grid-template-columns:repeat(2,minmax(0,1fr))}.menu a{border-left:0;border-bottom:1px solid var(--l)}.menu a:nth-child(even){border-left:1px solid var(--l)}
  .three{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:clamp(32px,10vw,56px)}
 }
+@media(max-width:560px){header .tel{display:none}}
 @media(max-width:520px){
  .top .w{gap:12px}
- body{font-size:16px}header .logo{--h:40px}header .tel{display:none}
+ body{font-size:16px}header .logo{--h:40px}
  .tabs .w{grid-template-columns:repeat(2,minmax(0,1fr))}.mats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .schools ul{grid-template-columns:minmax(0,1fr)}.schools li:last-child:nth-child(odd){grid-column:auto}
  .news li{gap:10px}.err li{grid-template-columns:2.6em minmax(0,1fr) 6.6em;font-size:15px}th,td{padding:9px 7px;font-size:15px}
