@@ -1,4 +1,4 @@
-"""네이버 블로그의 공지 · 교육뉴스 · 영어교실 글을 2개씩 골라 blog.json에 적는다.
+"""네이버 블로그의 공지 · 교육뉴스(입시뉴스 포함) · 영어교실 글을 2개씩 골라 blog.json에 적는다.
 
 목록을 받지 못하면 오류로 끝나고 blog.json은 그대로 남는다.
 shortcut: 네이버 모바일 화면이 쓰는 비공식 주소라 예고 없이 바뀔 수 있다. 막히면 rss.blog.naver.com으로 바꾼다(공지 구분은 없음).
@@ -53,7 +53,9 @@ def main():
     def category(no):
         return api(f"post-list?categoryNo={no}&itemCount=10&page=1")["items"]
 
-    groups = pick(api("notice-post-list")["noticePostViewList"], category(19), category(22))
+    # 교육뉴스(19) 칸에는 입시뉴스(25)도 함께 최신순으로 싣는다
+    news = sorted(category(19) + category(25), key=lambda p: p["addDate"], reverse=True)
+    groups = pick(api("notice-post-list")["noticePostViewList"], news, category(22))
     data = [{"name": name, "posts": [card(p) for p in posts]} for name, posts in groups]
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(OUT.read_text(encoding="utf-8"))
