@@ -91,3 +91,12 @@ gc.dataset.goatcounter = 'https://ssggedu.goatcounter.com/count';
 gc.async = true;
 gc.src = 'https://gc.zgo.at/count.js';
 document.body.append(gc);
+
+// 바닥글 로고 옆 방문 수: 사이트 전체 누적이며 최대 4시간 늦게 바뀐다. 못 불러오면 아무것도 보이지 않는다
+fetch('https://ssggedu.goatcounter.com/counter/TOTAL.json').then(r => r.json()).then(({ count }) => {
+  const n = Number(count.replace(/\D/g, ''));
+  if (!n) return;
+  const e = Object.assign(document.createElement('span'), { className: 'visits num', textContent: '누적 방문 ' });
+  e.append(Object.assign(document.createElement('b'), { textContent: n.toLocaleString('ko-KR') }));
+  $('footer .logo').after(e);
+}).catch(() => {});

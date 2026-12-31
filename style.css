@@ -138,6 +138,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .visit .big{display:block;font-size:clamp(38px,6.4vw,76px);font-weight:880;letter-spacing:-.04em;line-height:1.1;text-decoration:none;margin-top:10px}
 .visit dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 22px}.visit dt{color:#aab0b9}.visit dd{font-weight:700}
 footer{background:#15181d;color:#aab0b9;font-size:15px;padding-block:36px 44px}footer .logo{display:inline-block;background:#fff;padding:9px 13px}footer .logo img{height:40px;width:auto}
+footer .logo,.visits{vertical-align:middle}.visits{display:inline-block;margin:6px 0 6px 14px;padding:9px 18px;border-radius:99px;color:#fff;background:linear-gradient(145deg,#CA4210,#A5340B);box-shadow:inset 1px 1px 2px #ff9468,inset -2px -2px 3px #8f2c08}.visits b{font-size:18px;margin-left:4px}@media(max-width:520px){.visits{margin-left:8px;padding-inline:10px}.visits b{font-size:16px;margin-left:0}}
 footer ul{display:flex;flex-wrap:wrap;gap:4px 22px;margin:20px 0}footer a{text-decoration:none;display:inline-block;padding:10px 0}footer ul a{color:#fff}
 
 /* 안쪽 쪽 */
