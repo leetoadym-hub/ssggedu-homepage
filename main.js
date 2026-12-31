@@ -92,8 +92,11 @@ gc.async = true;
 gc.src = 'https://gc.zgo.at/count.js';
 document.body.append(gc);
 
-// 바닥글 로고 옆 방문 수: 사이트 전체 누적이며 최대 4시간 늦게 바뀐다. 못 불러오면 아무것도 보이지 않는다
-fetch('https://ssggedu.goatcounter.com/counter/TOTAL.json').then(r => r.json()).then(({ count }) => {
+// 바닥글 로고 옆 방문 수: 사이트 전체 누적. 못 불러오면 아무것도 보이지 않는다
+// GoatCounter는 같은 주소의 답을 4시간 저장해 두므로, 집계를 시작하기 전 날짜(1970~2023년)를 매번 바꿔 넣어 새로 세게 한다
+// shortcut: 열 때마다 새로 센다, 방문이 하루 수천 회가 되면 10분마다 바뀌는 날짜로 고친다
+const since = new Date(Math.random() * 1.7e12).toISOString().slice(0, 10);
+fetch(`https://ssggedu.goatcounter.com/counter/TOTAL.json?start=${since}`).then(r => r.json()).then(({ count }) => {
   const n = Number(count.replace(/\D/g, ''));
   if (!n) return;
   const e = Object.assign(document.createElement('span'), { className: 'visits num', textContent: '누적 방문 ' });
